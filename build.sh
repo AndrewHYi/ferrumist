@@ -7,5 +7,5 @@ export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=
 cargo build --target-dir target --release --locked --target wasm32-unknown-unknown
 wasm-bindgen --target web --no-typescript --omit-default-module-path --remove-name-section \
   --out-dir target/bindgen target/wasm32-unknown-unknown/release/ferrumist.wasm
-../../node_modules/.bin/esbuild src/adapter.js --bundle --format=esm --target=es2022 --platform=browser \
+./node_modules/.bin/esbuild src/adapter.js --bundle --format=esm --target=es2022 --platform=browser \
   --loader:.wasm=binary --minify --outfile=pkg/index.js

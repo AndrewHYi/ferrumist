@@ -5,11 +5,26 @@
   "description": "Rust/WebAssembly multipart uploader for browsers",
   "type": "module",
   "exports": "./pkg/index.js",
-  "files": ["pkg/index.js", "LICENSE", "THIRD-PARTY-NOTICES.txt"],
+  "files": [
+    "pkg/index.js",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AndrewHYi/sublimate-fargate-demo.git",
-    "directory": "packages/ferrumist"
+    "url": "git+https://github.com/AndrewHYi/ferrumist.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AndrewHYi/ferrumist/issues"
+  },
+  "scripts": {
+    "build:wasm": "./build.sh",
+    "test": "cargo test --locked",
+    "test:browser": "node --test test/browser.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2"
   }
 }
